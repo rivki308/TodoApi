@@ -5,10 +5,12 @@ using TodoApi;
 var builder = WebApplication.CreateBuilder(args);
 
 // חיבור למסד הנתונים
+var connectionString = builder.Configuration["ToDoDB"];
+
 builder.Services.AddDbContext<ToDoDbContext>(options =>
     options.UseMySql(
-        builder.Configuration["ToDoDB"],
-        ServerVersion.AutoDetect(builder.Configuration["ToDoDB"])
+        connectionString,
+        new MySqlServerVersion(new Version(8, 0, 36))
     ));
 
 // הגדרת CORS
